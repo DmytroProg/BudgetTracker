@@ -2,5 +2,5 @@
 
 public interface IUserRepository
 {
-    
+    ValueTask<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 }

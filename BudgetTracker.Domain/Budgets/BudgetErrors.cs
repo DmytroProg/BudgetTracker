@@ -4,6 +4,18 @@ namespace BudgetTracker.Domain.Budgets;
 
 public static class BudgetErrors
 {
+    public static Error BudgetNotFound => new(
+        "Budget.BudgetNotFound",
+        "The budget cannot be found");
+
+    public static Error CannotCreateBudget => new(
+        "Budget.CannotCreateBudget",
+        "The budget cannot be created due to an error");
+    
+    public static Error CannotEditBudget => new(
+        "Budget.CannotEditBudget",
+        "The budget cannot be edited due to an error");
+    
     public static Error LocalBudget => new(
         "Budget.LocalBudget",
         "The member cannot be added to a local budget");
@@ -39,4 +51,24 @@ public static class BudgetErrors
     public static Error CategoryNotFound => new(
         "Budget.CategoryNotFound",
         "The budget does not have such category");
+    
+    public static Error NameAlreadyTaken => new(
+        "Budget.NameAlreadyTaken",
+        "The budget with this name already exists for the owner");
+    
+    public static Error BudgetsPerOwnerOverflow => new(
+        "Budget.BudgetsPerOwnerOverflow",
+        "The budget owner has already a maximum number of budgets");
+
+    public static Error NegativeAmount => new(
+        "Budget.NegativeAmount",
+        "The budget amount must not be negative");
+    
+    public static Error AmountExceedLimit => new(
+        "Budget.AmountExceedLimit",
+        $"The budget amount cannot exceed {Budget.MaxBudgetAmount} of currency");
+    
+    public static Error NameExceedMaxLength => new(
+        "Budget.NameExceedMaxLength",
+        $"The budget name cannot be longer than {Budget.MaxNameLength} characters");
 }

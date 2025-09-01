@@ -17,9 +17,5 @@ internal sealed class CategoryConfiguration : IEntityTypeConfiguration<Category>
             .HasConversion(title => title.Value, value => new CategoryTitle(value));
 
         builder.OwnsOne(category => category.Icon);
-        
-        builder.HasOne<Budget>()
-            .WithMany()
-            .HasForeignKey(category => category.BudgetId);
     }
 }

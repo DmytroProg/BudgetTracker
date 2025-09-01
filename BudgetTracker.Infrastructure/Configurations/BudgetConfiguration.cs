@@ -26,6 +26,10 @@ internal sealed class BudgetConfiguration : IEntityTypeConfiguration<Budget>
         
         builder.HasOne<User>()
             .WithMany()
-            .HasForeignKey(budget => budget.BudgetOwnerId);
+            .HasForeignKey(budget => budget.BudgetOwnerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(b => b.BudgetMembers)
+            .WithMany();
     }
 }

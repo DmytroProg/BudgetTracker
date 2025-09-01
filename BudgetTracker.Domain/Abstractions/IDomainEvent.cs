@@ -1,6 +1,8 @@
-﻿namespace BudgetTracker.Domain.Abstractions;
+﻿using MediatR;
 
-public interface IDomainEvent
+namespace BudgetTracker.Domain.Abstractions;
+
+public interface IDomainEvent : INotification
 {
     
 }

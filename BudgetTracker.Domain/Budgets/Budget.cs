@@ -9,6 +9,9 @@ public sealed class Budget : Entity
 {
     public const int MaxMembersCount = 4;
     public const int MaxCategoriesCount = 20;
+    public const int MaxBudgetsCountPerOwner = 5;
+    public const int MaxNameLength = 120;
+    public const decimal MaxBudgetAmount = 9_999_999m;
     
     private readonly List<User> _budgetMembers = new();
     private readonly List<Category> _categories = new();
@@ -51,17 +54,12 @@ public sealed class Budget : Entity
 
         return budget;
     }
-
-    public Result ChangeBudgetType(BudgetType type)
+    
+    public void Update(BudgetName name, Money amount, BudgetType type)
     {
-        if (type == BudgetType.Private && _budgetMembers.Count > 1)
-        {
-            return Result.Failure(BudgetErrors.TypeCannotBePrivate);
-        }
-        
+        Name = name;
+        BudgetAmount = amount;
         BudgetType = type;
-        
-        return Result.Success();
     }
 
     public Result AddBudgetMember(User member)

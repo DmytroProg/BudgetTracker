@@ -24,17 +24,5 @@ internal sealed class TransactionConfiguration : IEntityTypeConfiguration<Transa
             priceBuilder.Property(money => money.Currency)
                 .HasConversion(currency => currency.Code, code => Currency.FromCode(code));
         });
-        
-        builder.HasOne<Budget>()
-            .WithMany()
-            .HasForeignKey(transaction => transaction.BudgetId);
-
-        builder.HasOne<User>()
-            .WithMany()
-            .HasForeignKey(transaction => transaction.UserId);
-
-        builder.HasOne<Category>()
-            .WithMany()
-            .HasForeignKey(transaction => transaction.CategoryId);
     }
 }

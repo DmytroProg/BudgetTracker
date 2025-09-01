@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BudgetTracker.Infrastructure;
 
-public class BudgetTrackerContext : DbContext, IUnitOfWork
+public class BudgetTrackerContext : DbContext, IUnitOfWork, IDbSetProvider
 {
     private readonly IPublisher _publisher;
     
@@ -37,6 +37,9 @@ public class BudgetTrackerContext : DbContext, IUnitOfWork
             throw new ConcurrencyException("Concurrency exception occured", ex);
         }
     }
+    
+    public IQueryable<T> GetAll<T>() where T : class
+        => Set<T>().AsNoTrackingWithIdentityResolution();
 
     private async Task PublishDomainEventsAsync()
     {
@@ -58,4 +61,5 @@ public class BudgetTrackerContext : DbContext, IUnitOfWork
             await _publisher.Publish(domainEvent);
         }
     }
+
 }
